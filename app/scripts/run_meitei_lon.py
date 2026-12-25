@@ -10,12 +10,12 @@ from app.training.meitei_lon import BASE, ROOT, SFT_DATA, TOKENIZER, TRAINING_DA
 
 
 def check_inputs():
-    manifest = json.loads((TRAINING_DATA / "manifest.json").read_text(encoding="utf-8"))
+    manifest = json.loads((SFT_DATA / "manifest.json").read_text(encoding="utf-8"))
     corpus = TRAINING_DATA / "corpus" / "data"
     required = {
         "corpus": {"train", "validation", "test"},
         "sft": {"train", "validation", "script_identification_test", "romanized_translation_test",
-                "native_speaker_translation_test", "native_speaker_conversation_test"},
+                "native_speaker_translation_test", "native_speaker_conversation_test", "grounding_test"},
     }
     for section, directory, suffix in (("corpus", corpus, ".parquet"), ("sft", SFT_DATA, ".jsonl")):
         missing = required[section] - manifest[section].keys()
@@ -24,7 +24,7 @@ def check_inputs():
         for split, entry in manifest[section].items():
             path = directory / f"{split}{suffix}"
             if entry["rows"] <= 0 or not path.is_file() or file_digest(path) != entry["sha256"]:
-                raise ValueError(f"Prepared split missing, empty or changed: {path}. Run app.scripts.prepare_meitei_lon.")
+                raise ValueError(f"Prepared split missing, empty or changed: {path}")
     if manifest["shared_translation_pairs_train_vs_heldout"]:
         raise ValueError("The prepared release contains shared training and held-out translation pairs.")
     if file_digest(TOKENIZER / "tokenizer.json") != manifest["tokenizer_sha256"]:

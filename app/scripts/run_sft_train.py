@@ -1,11 +1,11 @@
 """
-Master Production Training Script for ManipuriGPT Phase 8 LoRA SFT Training.
-Executes full LoRA SFT training across 3 epochs (~26,969 training records) on RTX 2060 (6GB VRAM)
-with automatic checkpoint detection, fault tolerance recovery, and best model evaluation selection.
+Fine-tune a fresh or resumed LoRA adapter on the reviewed Meitei-lon release.
 """
 
-import sys
 import argparse
+import hashlib
+import json
+import sys
 import torch
 from pathlib import Path
 from transformers.trainer_utils import get_last_checkpoint
@@ -14,7 +14,8 @@ from transformers.trainer_utils import get_last_checkpoint
 BASE_DIR = Path(__file__).resolve().parent.parent.parent
 sys.path.insert(0, str(BASE_DIR))
 
-from app.sft.config import MERGED_DATA_DIR, SFTTrainingConfig, QLoRAConfig
+from app.scripts.run_meitei_lon import positive_int
+from app.sft.config import SFTTrainingConfig, QLoRAConfig
 from app.sft.trainer import ManipuriGPTSFTTrainer
 
 
@@ -22,27 +23,27 @@ def parse_args():
     parser = argparse.ArgumentParser(description="ManipuriGPT Phase 8 SFT Production Training CLI")
     parser.add_argument("--fresh", action="store_true", help="Force fresh training from scratch, ignoring existing checkpoints.")
     parser.add_argument("--resume", type=str, default=None, nargs="?", const="auto", help="Explicitly resume training. Pass 'auto' or leave blank for automatic latest checkpoint recovery, or provide path.")
-    parser.add_argument("--epochs", type=int, default=3, help="Number of training epochs (default: 3)")
-    parser.add_argument("--max-steps", type=int, help="Optional optimizer-step limit for a pilot")
+    parser.add_argument("--epochs", type=positive_int, default=3, help="Number of training epochs (default: 3)")
+    parser.add_argument("--max-steps", type=positive_int, help="Optional optimizer-step limit for a pilot")
+    parser.add_argument("--fp32", action="store_true", help="Use FP32 on GPU, as in the nine-example diagnostic")
+    parser.add_argument("--native-reviewed-only", action="store_true",
+                        help="Train only on rows attributed to the project owner's native-speaker review")
     parser.add_argument("--base-model", type=Path, help="Local base or continued-pretraining final_model directory")
     parser.add_argument("--output-dir", type=Path, default=BASE_DIR / "models" / "Meitei-lon-SFT-v1.2")
-    parser.add_argument("--save-steps", type=int, default=500, help="Save a checkpoint every N steps (default: 500)")
-    parser.add_argument("--eval-steps", type=int, default=500, help="Evaluate model every N steps (default: 500)")
+    parser.add_argument("--save-steps", type=positive_int, default=500, help="Save a checkpoint every N steps (default: 500)")
+    parser.add_argument("--eval-steps", type=positive_int, default=500, help="Evaluate model every N steps (default: 500)")
     return parser.parse_args()
 
 
 def main():
     args = parse_args()
-    if args.max_steps is not None and args.max_steps < 1:
-        raise ValueError("--max-steps must be at least 1.")
-
     from app.training.meitei_lon import SFT_DATA
     train_jsonl = SFT_DATA / "train.jsonl"
     val_jsonl = SFT_DATA / "validation.jsonl"
 
     if not train_jsonl.exists() or not val_jsonl.exists():
         print(f"[ERROR] Split datasets not found at {SFT_DATA}")
-        print("Prepare the reviewed data with python -m app.scripts.prepare_meitei_lon.")
+        print("Prepare the expanded data with python -m app.scripts.build_expanded_sft.")
         sys.exit(1)
 
     train_config = SFTTrainingConfig(
@@ -50,6 +51,7 @@ def main():
         num_train_epochs=args.epochs,
         save_steps=args.save_steps,
         eval_steps=args.eval_steps,
+        fp16=not args.fp32,
     )
     lora_config = QLoRAConfig()
     if args.base_model:
@@ -83,6 +85,7 @@ def main():
         print(f"[Hardware] GPU: {gpu_name} ({vram_gb:.2f} GB VRAM)")
     else:
         print("[Hardware] Running on CPU (CUDA not available)")
+    print(f"[Config] Precision: {'FP16' if torch.cuda.is_available() and train_config.fp16 else 'FP32'}")
 
     print(f"[Config] Output Directory: {output_dir}")
     print(f"[Config] Base Model: {train_config.base_model_path}")
@@ -106,10 +109,23 @@ def main():
     from dataclasses import asdict
     from app.training.meitei_lon import record_run_inputs
     from app.sft.config import SYSTEM_PROMPT
+    data_settings = {}
+    if args.native_reviewed_only:
+        reviewed_rows = [line for line in train_jsonl.read_bytes().splitlines()
+                         if json.loads(line).get("reviewer") == "project_owner_native_speaker"]
+        if not reviewed_rows:
+            raise ValueError("No native-reviewed rows in the training split.")
+        reviewed_data = b"\n".join(reviewed_rows) + b"\n"
+        print(f"[Config] Native-reviewed training rows: {len(reviewed_rows)}")
+        data_settings["native_reviewed_train_sha256"] = hashlib.sha256(reviewed_data).hexdigest()
     record_run_inputs(output_dir, resume_target, train_config.base_model_path, train_config.tokenizer_path,
-                      [train_jsonl, val_jsonl], {"lora": asdict(lora_config), "system_prompt": SYSTEM_PROMPT,
+                      [train_jsonl, val_jsonl], {"lora": asdict(lora_config), "system_prompt": SYSTEM_PROMPT, **data_settings,
                       "training": {k: v for k, v in asdict(train_config).items() if k not in
                                    {"output_dir", "num_train_epochs", "base_model_path", "tokenizer_path"}}})
+    if args.native_reviewed_only:
+        from app.scripts.build_native_sft import save
+        train_jsonl = output_dir / "native_reviewed_train.jsonl"
+        save(train_jsonl, reviewed_data)
     trainer = ManipuriGPTSFTTrainer(train_config=train_config, lora_config=lora_config)
 
     print("\n--- Launching Fault-Tolerant LoRA SFT Training Engine ---")

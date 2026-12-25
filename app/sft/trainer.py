@@ -45,9 +45,11 @@ class ManipuriGPTSFTTrainer:
         self,
         train_config: SFTTrainingConfig = SFTTrainingConfig(),
         lora_config: QLoRAConfig = QLoRAConfig(),
+        initial_adapter: Optional[Path] = None,
     ):
         self.train_config = train_config
         self.lora_config = lora_config
+        self.initial_adapter = initial_adapter
 
     def setup_model_and_tokenizer(self):
         print(f"[SFT Trainer] Loading tokenizer: {self.train_config.tokenizer_path}")
@@ -70,17 +72,18 @@ class ManipuriGPTSFTTrainer:
             trust_remote_code=True,
         )
 
-        # Configure LoRA PEFT
-        peft_config = LoraConfig(
-            r=self.lora_config.r,
-            lora_alpha=self.lora_config.lora_alpha,
-            target_modules=self.lora_config.target_modules,
-            lora_dropout=self.lora_config.lora_dropout,
-            bias=self.lora_config.bias,
-            task_type=TaskType.CAUSAL_LM,
-        )
-
-        model = get_peft_model(model, peft_config)
+        if self.initial_adapter is None:
+            peft_config = LoraConfig(
+                r=self.lora_config.r,
+                lora_alpha=self.lora_config.lora_alpha,
+                target_modules=self.lora_config.target_modules,
+                lora_dropout=self.lora_config.lora_dropout,
+                bias=self.lora_config.bias,
+                task_type=TaskType.CAUSAL_LM,
+            )
+            model = get_peft_model(model, peft_config)
+        else:
+            model = PeftModel.from_pretrained(model, self.initial_adapter, is_trainable=True)
 
         if getattr(self.train_config, "gradient_checkpointing", True):
             print("[SFT Trainer] Enabling gradient checkpointing for VRAM efficiency...")
@@ -148,6 +151,8 @@ class ManipuriGPTSFTTrainer:
 
         if resume_from_checkpoint:
             print(f"[SFT Trainer] Resuming training from checkpoint: {resume_from_checkpoint}")
+        elif self.initial_adapter is not None:
+            print(f"[SFT Trainer] Continuing adapter weights from {self.initial_adapter} with a fresh optimizer.")
         else:
             print("[SFT Trainer] Starting fresh LoRA SFT Training...")
 

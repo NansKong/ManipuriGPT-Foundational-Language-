@@ -30,7 +30,7 @@ def main():
 
     if not train_jsonl.exists() or not val_jsonl.exists():
         print(f"[ERROR] Split datasets not found at {SFT_DATA}")
-        print("Please run 'python -m app.scripts.prepare_meitei_lon' first.")
+        print("Prepare the expanded data with python -m app.scripts.build_expanded_sft.")
         sys.exit(1)
 
     # CUDA / GPU Hardware Diagnostics

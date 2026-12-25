@@ -8,7 +8,9 @@ BASE = ROOT / "models/ManipuriGPT-135M-Base-v1.0"
 CORPUS = ROOT / "artifacts/datasets/ManipuriGPT-Corpus-v1.1"
 TOKENIZER = ROOT / "artifacts/tokenizers/Meitei-lon-32k-sp-compatible"
 TRAINING_DATA = ROOT / "artifacts/training/meitei-lon"
-SFT_DATA = TRAINING_DATA / "sft"
+LEGACY_SFT_DATA = TRAINING_DATA / "sft"
+NATIVE_SFT_DATA = TRAINING_DATA / "native-sft-v1"
+SFT_DATA = TRAINING_DATA / "expanded-sft-v2"
 REVIEW = ROOT / "artifacts/book_ocr_review"
 
 
@@ -44,7 +46,8 @@ def record_run_inputs(output, resume, model_dir, tokenizer_dir, splits, settings
     }
     if not signature["base"] or not signature["tokenizer"]:
         raise ValueError("The Meitei-lon preset requires a local model and tokenizer")
-    manifest = TRAINING_DATA / "manifest.json"
+    release_dir = SFT_DATA if splits[0].suffix == ".jsonl" else TRAINING_DATA
+    manifest = release_dir / "manifest.json"
     signature["release"] = json.loads(manifest.read_text(encoding="utf-8"))
     for path in splits:
         section = "corpus" if path.suffix == ".parquet" else "sft"

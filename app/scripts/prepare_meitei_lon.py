@@ -9,7 +9,38 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from app.sft.splits import canonical, grouped_split
-from app.training.meitei_lon import CORPUS, REVIEW, ROOT, SFT_DATA, TOKENIZER, TRAINING_DATA, export_tokenizer
+from app.training.meitei_lon import CORPUS, REVIEW, ROOT, LEGACY_SFT_DATA, TOKENIZER, TRAINING_DATA, export_tokenizer
+
+PAIR_EDITS = ROOT / "app/corpus/native_sft_pair_edits.jsonl"
+
+
+def reviewed_training_rows(rows):
+    """Apply the speaker's decisions after assigning splits, preserving held-out rows."""
+    edits = {}
+    for line in PAIR_EDITS.read_text(encoding="utf-8").splitlines():
+        edit = json.loads(line)
+        if edit["id"] in edits:
+            raise ValueError(f"Duplicate review decision for {edit['id']}")
+        edits[edit["id"]] = edit
+    result = []
+    for row in rows:
+        edit = edits.pop(row["id"], None)
+        if edit is None:
+            result.append(row)
+            continue
+        fields = [row[key] for key in ("instruction", "input", "output")]
+        signature = hashlib.sha256(json.dumps(fields, ensure_ascii=False).encode("utf-8")).hexdigest()
+        if signature != edit["original_sha256"]:
+            raise ValueError(f"Source pair changed since native review: {row['id']}")
+        if edit.get("exclude") is True:
+            continue
+        changes = edit["replace"]
+        if not changes or changes.keys() - {"input", "output"}:
+            raise ValueError(f"Invalid pair edit for {row['id']}")
+        result.append({**row, **changes})
+    if edits:
+        raise ValueError(f"Reviewed rows missing from training: {', '.join(edits)}")
+    return result
 
 
 def write_jsonl(path, rows):
@@ -164,9 +195,6 @@ def main():
     def translation_pairs(rows):
         return {tuple(sorted((canonical(r["input"]), canonical(r["output"])))) for r in rows
                 if r["task_type"].startswith("translation")}
-    overlap = translation_pairs(train) & (translation_pairs(val) | translation_pairs(reference + speaker_reference))
-    if overlap:
-        raise ValueError(f"{len(overlap)} translation pairs shared with held-out splits")
     training_table = pa.concat_tables([tables["train"], pa.Table.from_pylist(additions, schema=tables["train"].schema)])
     tables["train"] = training_table.filter(pa.array([canonical(t) not in blocked for t in training_table["text"].to_pylist()]))
     for name, table in tables.items():
@@ -174,24 +202,29 @@ def main():
     identification = identification_rows(tables["train"], "train", blocked)
     train.extend(identification)
     train_texts = set(map(canonical, tables["train"]["text"].to_pylist())) | surfaces(train)
+    train = reviewed_training_rows(train)
+    train_texts.update(surfaces(train))
+    overlap = translation_pairs(train) & (translation_pairs(val) | translation_pairs(reference + speaker_reference))
+    if overlap:
+        raise ValueError(f"{len(overlap)} translation pairs shared with held-out splits")
     identification_test = identification_rows(tables["test"], "test", train_texts | surfaces(val))
     files = {"train": train, "validation": val, "romanized_translation_test": reference,
              "native_speaker_translation_test": speaker_reference,
              "native_speaker_conversation_test": conversation_reference,
              "script_identification_test": identification_test}
     for name, rows in files.items():
-        write_jsonl(SFT_DATA / f"{name}.jsonl", rows)
+        write_jsonl(LEGACY_SFT_DATA / f"{name}.jsonl", rows)
     manifest = {
         "primary_language": "Meitei-lon (mni)",
         "translation_alignment_review_rows": len(review_queue),
         "shared_translation_pairs_train_vs_heldout": len(overlap),
         "corpus_base_revision": "nanskong/ManipuriGPT-Corpus-v1.1@f8581dfedd5d32347d86eef6f3020ab0f33b9783",
         "source_files": {str(p.relative_to(ROOT)): sha(p) for p in
-                         [ROOT / "app/corpus/romanized_course.json", feedback_path] +
+                         [ROOT / "app/corpus/romanized_course.json", feedback_path, PAIR_EDITS] +
                          [REVIEW / f"merged_sft_v1_{s}_ocr_reviewed.jsonl" for s in ("train", "val")]},
         "tokenizer_sha256": sha(TOKENIZER / "tokenizer.json"),
         "corpus": {s: {"rows": len(t), "sha256": sha(out / f"{s}.parquet")} for s,t in tables.items()},
-        "sft": {s: {"rows": len(rows), "sha256": sha(SFT_DATA / f"{s}.jsonl")} for s,rows in files.items()},
+        "sft": {s: {"rows": len(rows), "sha256": sha(LEGACY_SFT_DATA / f"{s}.jsonl")} for s,rows in files.items()},
         "romanized_training_sentences": sum(1 for tag, unit in zip(tables["train"]["language_script"].to_pylist(),
             tables["train"]["unit"].to_pylist()) if tag == "mni-Latn" and unit == "sentence"),
         "identification_test_by_class": dict(Counter(r["output"] for r in identification_test)),

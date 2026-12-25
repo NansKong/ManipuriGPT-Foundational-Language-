@@ -1,0 +1,402 @@
+{
+  "oldi/1330": {
+    "action": "accepted",
+    "english": "In Scotland a different definition of rural is used.",
+    "original": "স্কোৎলেন্দদা খুঙ্গংগী তোঙানবা ৱাহন্থোক অমা শীজিন্নরি।",
+    "assessment": "Accepted. Accurate and natural. (শীজিন্নৈ is closer to habitual \"is used\", but শীজিন্নরি works well here.)",
+    "evidence": "expanded-sft-v2/next_native_review.md / oldi/1330"
+  },
+  "oldi/6172": {
+    "action": "corrected",
+    "english": "However this contradicts the assumption that they have no common factors.",
+    "original": "অদুম ওইনমক মসিনা মখোয়গী কম্মন ফেক্তরশিং লৈতে হায়বা থাজনবা অসিবু লানহনলি।",
+    "assessment": "Edit. Meaning is accurate, but লানহনলি should be লানহল্লি (standard ন + ল assimilation).",
+    "evidence": "expanded-sft-v2/next_native_review.md / oldi/6172",
+    "replacement": "অদুম ওইনমক মসিনা মখোয়গী কম্মন ফেক্তরশিং লৈতে হায়বা থাজনবা অসিবু লানহল্লি।"
+  },
+  "oldi/3522": {
+    "action": "hold",
+    "english": "Life may have emerged independently at many places throughout the universe.",
+    "original": "য়ুনিভর্সকী মফম কয়াদা মনিং তম্না পুন্সি কয়া অমা লিংখৎলম্বা য়াই।",
+    "assessment": "Edit / Flag. লিংখৎলম্বা য়াই means \"may have been founded/established\" rather than \"emerged\" (better: থোক্লক্লম্বা য়াই or হৌরক্লম্বা য়াই). Also, পুন্সি কয়া অমা (\"many lives\") shifts uncountable \"Life\" to plural.",
+    "evidence": "expanded-sft-v2/next_native_review.md / oldi/3522"
+  },
+  "oldi/5838": {
+    "action": "accepted_formatting_edit",
+    "english": "Ethnography views first-hand experience and social context as important.",
+    "original": "ইথ্নোগ্রাফীনা হকথেংননা থেংনবশিং অমসুং খুন্নাইগী ওইবা ফীভমবু মরুওইনা লৌই‍।",
+    "assessment": "Accepted. Accurate and natural. (Minor formatting note: the Bengali input has an invisible zero-width joiner before the final ।.)",
+    "evidence": "expanded-sft-v2/next_native_review.md / oldi/5838",
+    "replacement": "ইথ্নোগ্রাফীনা হকথেংননা থেংনবশিং অমসুং খুন্নাইগী ওইবা ফীভমবু মরুওইনা লৌই।"
+  },
+  "oldi/4684": {
+    "english": "32°N In the US, part of the border between New Mexico and Texas.",
+    "original": "32° উত্তর মার্কিন যুক্তরাষ্ট্রে, নিউ মেক্সিকো এবং টেক্সাসের মধ্যে সীমান্তের অংশ।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4662": {
+    "english": "This convention has developed from the use of a compass, which places north at the top.",
+    "original": "এই কনভেনশনটি একটি কম্পাস ব্যবহার থেকে বিকশিত হয়েছে, যা উত্তরকে শীর্ষে রাখে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/5412": {
+    "english": "Like nominalism, the post rem approach denies the existence of abstract mathematical objects with properties other than their place in a relational structure.",
+    "original": "নামবাদের মতো, পোস্ট রেম পদ্ধতিটি সম্পর্কগত কাঠামোতে তাদের স্থান ব্যতীত অন্যান্য বৈশিষ্ট্য সহ বিমূর্ত গাণিতিক বস্তুর অস্তিত্বকে অস্বীকার করে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4595": {
+    "english": "However, it did not begin to dominate world maps until the 19th century, when the problem of position determination had been largely solved.",
+    "original": "যাইহোক, এটি 19 শতকের আগে পর্যন্ত বিশ্ব মানচিত্রে আধিপত্য বিস্তার করতে শুরু করে নি, যখন অবস্থান নির্ধারণের সমস্যাটি মূলত সমাধান করা হয়েছিল।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4528": {
+    "english": "The geoid is a particular equipotential surface, and is somewhat involved to compute.",
+    "original": "জিওয়েড হল একটি নির্দিষ্ট সমতুল্য পৃষ্ঠ, এবং এটি গণনার সাথে কিছুটা জড়িত।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2618": {
+    "english": "Medieval physic gardens, often attached to monasteries, contained plants of medical importance.",
+    "original": "মধ্যযুগীয় ভৌত উদ্যানগুলি, প্রায়শই মঠের সাথে সংযুক্ত থাকে, এতে চিকিৎসাগত গুরুত্বের উদ্ভিদ ছিল।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4549": {
+    "english": "The exception is a pair of antipodal points, for which there are infinitely many great circles.",
+    "original": "ব্যতিক্রম হল এক জোড়া অ্যান্টিপোডাল পয়েন্ট, যার জন্য অসীমভাবে অনেকগুলি দুর্দান্ত বৃত্ত রয়েছে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/5452": {
+    "english": "There are qualia involved in these mental events that seem particularly difficult to reduce to anything physical.",
+    "original": "এই মানসিক ইভেন্টগুলির সাথে এমন কিছু গুণ রয়েছে যা শারীরিক কিছুতে কমানো বিশেষভাবে কঠিন বলে মনে হয়।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4626": {
+    "english": "This is commonly illustrated by the impossibility of smoothing an orange peel onto a flat surface without tearing and deforming it.",
+    "original": "এটি সাধারণত ছিঁড়ে এবং বিকৃত না করে একটি সমতল পৃষ্ঠের উপর একটি কমলার খোসা মসৃণ করার অসম্ভবতা দ্বারা চিত্রিত হয়।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4565": {
+    "english": "Tangent means the surface touches but does not slice through the globe; secant means the surface does slice through the globe.",
+    "original": "স্পর্শক মানে পৃষ্ঠ স্পর্শ করে কিন্তু পৃথিবীর মধ্য দিয়ে টুকরো টুকরো করে না; সেক্যান্ট মানে পৃষ্ঠটি পৃথিবীর মধ্য দিয়ে স্লাইস করে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4660": {
+    "english": "On any rotating astronomical object, north often denotes the side appearing to rotate counter-clockwise when viewed from afar along the axis of rotation.",
+    "original": "যেকোনো ঘূর্ণায়মান জ্যোতির্বিদ্যাগত বস্তুতে, উত্তর প্রায়ই ঘড়ির কাঁটার বিপরীত দিকে ঘুরতে দেখা যায় যখন ঘূর্ণনের অক্ষ বরাবর দূর থেকে দেখা যায়।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/1484": {
+    "english": "The time variation is discussed more fully in the article on axial tilt.",
+    "original": "অক্ষীয় কাত নিবন্ধে সময়ের বৈচিত্রটি আরও সম্পূর্ণভাবে আলোচনা করা হয়েছে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4501": {
+    "english": "In the later Middle Ages, interest in geography revived in the west, as travel increased, and Arab scholarship began to be known through contact with Spain and North Africa.",
+    "original": "পরবর্তী মধ্যযুগে, ভূগোলের প্রতি আগ্রহ পশ্চিমে পুনরুজ্জীবিত হয়, ভ্রমণ বৃদ্ধির সাথে সাথে স্পেন ও উত্তর আফ্রিকার সাথে যোগাযোগের মাধ্যমে আরব বৃত্তি পরিচিত হতে শুরু করে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4615": {
+    "english": "For other bodies a fixed surface feature is usually referenced, which for Mars is the meridian passing through the crater Airy-0.",
+    "original": "অন্যান্য সংস্থাগুলির জন্য একটি নির্দিষ্ট পৃষ্ঠ বৈশিষ্ট্য সাধারণত উল্লেখ করা হয়, যা মঙ্গল গ্রহের জন্য মেরিডিয়ান হল এয়ারি-0 গর্তের মধ্য দিয়ে যাওয়া।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4651": {
+    "english": "The North point will then be the point on the limb that is closest to the North celestial pole.",
+    "original": "উত্তর বিন্দুটি তখন অঙ্গের বিন্দু হবে যা উত্তর মহাকাশীয় মেরুর সবচেয়ে কাছে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/4663": {
+    "english": "95% of the Global North has enough food and shelter, and a functioning education system.",
+    "original": "গ্লোবাল নর্থের 95% পর্যাপ্ত খাদ্য এবং আশ্রয় এবং একটি কার্যকরী শিক্ষা ব্যবস্থা রয়েছে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/1811": {
+    "english": "Questions of political, linguistic and cultural allegiance and identity are highly complex in Navarre.",
+    "original": "ইপোনা হায়রিবসি এক্সেস লৈবা অমসুং লৈতবা ওন্ত্রপ্রিনরশিংগী চাউখৎপগী আউৎকমশিং চাংদম্নদুনা পাঙথোকখ্রে।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2368": {
+    "english": "The book focused on determinants of national income in the short run when prices are relatively inflexible.",
+    "original": "ইনফোর্মেইশন এসিমেত্রিশিং অমসুং ইনকমপ্লিত মার্কেতশিংনা ইকনোমিক ইনইফিসিএন্সি ওইহল্লকপা য়াই, অদুগা মথক্রা নৈনখিবগুম্না, মার্কেত, লেগল অমসুং রেগুলেতরি রিমেদিশিংগী মতেংনা ইফিসিএন্সি হেনগৎহনবগী ওইথোকপা অমসু লৈ।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/1883": {
+    "english": "These structures may have varying degrees of political power, depending on the cultural, geographical, and historical environments that these societies must contend with.",
+    "original": "এন্তর্তেন্মেন্ত কম্পেনীশিং অমসুং মাস মীদিয়া এজেন্সীশিংনা ইন্তেলেকচুএল প্রোপর্তী য়োনবদগী মরুওইনা শেন্দোং তাল্লি।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2208": {
+    "english": "Thus, it is the social platform, itself, that equips one with the social reality they become accustomed to.",
+    "original": "মরম অসিনা, হায়রিবা ত্রেৎশিং অসি জিব অমনা হৌরকপা অকোইবদুদা \"হৈনশিনবা\" ওইরম্বা য়াই।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2342": {
+    "english": "Most countries with capital markets have at least one.",
+    "original": "খ্বাইদগী চম্লবা ফিভমদা ইকনোমি অমনা পোৎশক অনীখক (খুদম ওইনা \"নোংমৈশিং\" অমসুং \"বত্তর\") পুথোকপা ঙম্মী।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/1821": {
+    "english": "I continued to use Bushman, and I was publicly corrected several times by the righteous.",
+    "original": "অয়াম্বা মেতা এনালাইসিস (তোঙান তোঙানবা স্তদীশিংগী ফলশিং শম্লপ্না থম্লিবা স্তদীশিং)না উৎখ্রে মদুদি কোহেজন অমসুং পারফোর্মেন্সকী মরক্তা মরী অমা লৈ।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2057": {
+    "english": "Analyses are conducted after a census to estimate how much over or undercounting took place.",
+    "original": "মসিনা খুন্নাই অমগী তোঙান তোঙানবা ইন্সতিত্যুসনশিংগী মরক্তা লৈনরিবা মরীশিংগী মওং মতৌ অমসুং কাংলোনশিং তাকই।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2092": {
+    "english": "Automated information retrieval systems are used to reduce what has been called \"information overload\".",
+    "original": "কোওপরেতিব অমা হায়বসি কোর্পোরেসন অমদগী খেন্নৈ, মসিদা শেয়রহোল্দর নত্তবা মেম্বরশিং লৈ, অমসুং মখোয়সু ৱারেপ লৌবদা য়াওনবগী হক লৈ।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/1913": {
+    "english": "No group is exclusively one or the other.",
+    "original": "মান্নবা ফলশিংসু সর্কারনা বঙ্গলাদেশতা পাঙথোকখিবা ক্রোস সেক্সনেল স্তদী অমদা উৎখ্রে।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/2178": {
+    "english": "A habit is a series of steps learned gradually and sometimes without conscious awareness.",
+    "original": "গ্রুপথিঙ্ককী থিওরীনা পল্লি মদুদি প্রেসরনা কাংলুপ অমনা লৌগদবা ৱারেপতা মপুং ফানা খলহনবা ঙমদে।",
+    "action": "hold",
+    "assessment": "misaligned",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/341": {
+    "english": "Bogart shuttled back and forth between Hollywood and the New York stage from 1930 to 1935, out of work for long periods.",
+    "original": "বোগার্ত্না হোলীৱুদ অমসুং ন্যু য়োর্ক স্তেজকী মরক্তা ইং 1930দগী 1935 ফাওবা চত্থোক-চৎশিন তৌরম্মি অমসুং অশাংবা মতম কয়া থবক তৌখি।",
+    "action": "hold",
+    "assessment": "reversed_meaning",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/3637": {
+    "english": "The Industrial Revolution created a demand for machinery with metal parts, which led to the development of several machine tools.",
+    "original": "ইন্দস্ত্রিএল রিভোলুসননা য়োৎকী পার্তশিং য়াওবা মেচিনরীশিং পাম্বগী চাং হেনগৎহনখি।",
+    "action": "hold",
+    "assessment": "missing_clause",
+    "evidence": "Project owner native-speaker contamination review in chat"
+  },
+  "oldi/5390": {
+    "english": "Many working mathematicians have been mathematical realists; they see themselves as discoverers of naturally occurring objects.",
+    "original": "অনেক কর্মরত গণিতবিদ গাণিতিক বাস্তববাদী হয়েছেন; তারা নিজেদেরকে প্রাকৃতিকভাবে উদ্ভূত বস্তুর আবিষ্কারক হিসেবে দেখে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/4523": {
+    "english": "That is because GPS satellites, orbiting about the center of gravity of the Earth, can measure heights only relative to a geocentric reference ellipsoid.",
+    "original": "এর কারণ হল জিপিএস উপগ্রহগুলি, যা পৃথিবীর মাধ্যাকর্ষণ কেন্দ্র সম্পর্কে প্রদক্ষিণ করে, শুধুমাত্র একটি ভূ-কেন্দ্রিক রেফারেন্স উপবৃত্তাকার আপেক্ষিক উচ্চতা পরিমাপ করতে পারে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/5506": {
+    "english": "The objective of strong AI, on the contrary, is a computer with consciousness similar to that of human beings.",
+    "original": "এর বিপরীতে, শক্তিশালী এআই-এর উদ্দেশ্য হল এমন একটি কম্পিউটার যা মানুষের মতো চেতনার সাথে রয়েছে।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/4510": {
+    "english": "The Survey established chains of mapped locations through Central and South America, and the West Indies, and as far as Japan and China in the years 1874–90.",
+    "original": "জরিপটি 1874-90 সালের মধ্যে মধ্য ও দক্ষিণ আমেরিকা, এবং ওয়েস্ট ইন্ডিজ এবং যতদূর জাপান ও চীন পর্যন্ত ম্যাপ করা অবস্থানগুলির চেইন স্থাপন করেছিল।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/4554": {
+    "english": "Projections are a subject of several pure mathematical fields, including differential geometry, projective geometry, and manifolds.",
+    "original": "প্রজেকশনগুলি ডিফারেনশিয়াল জ্যামিতি, প্রজেক্টিভ জ্যামিতি এবং ম্যানিফোল্ড সহ বেশ কয়েকটি বিশুদ্ধ গাণিতিক ক্ষেত্রের একটি বিষয়।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/4682": {
+    "english": "Geographically it is a Westward extension of the border between Virginia and North Carolina and part of the border between Kentucky and Tennessee.",
+    "original": "ভৌগোলিকভাবে এটি ভার্জিনিয়া এবং উত্তর ক্যারোলিনার মধ্যে সীমানার একটি পশ্চিমমুখী সম্প্রসারণ এবং কেনটাকি এবং টেনেসির মধ্যে সীমান্তের অংশ।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/3776": {
+    "english": "However, other researchers, including Ian Wilmut who led the team that successfully cloned Dolly, argue that Dolly's early death due to respiratory infection was unrelated to problems with the cloning process.",
+    "original": "যাইহোক, ইয়ান উইলমুট সহ অন্যান্য গবেষকরা যারা ডলিকে সফলভাবে ক্লোন করার দলটির নেতৃত্ব দিয়েছিলেন, তারা যুক্তি দেন যে শ্বাসযন্ত্রের সংক্রমণের কারণে ডলির প্রাথমিক মৃত্যু ক্লোনিং প্রক্রিয়ার সমস্যাগুলির সাথে সম্পর্কিত ছিল না।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/4667": {
+    "english": "In Ancient Egypt, the West was considered to be the portal to the netherworld, and is the cardinal direction regarded in connection with death, though not always with a negative connotation.",
+    "original": "প্রাচীন মিশরে, পশ্চিমকে নেদারওয়ার্ল্ডের পোর্টাল হিসাবে বিবেচনা করা হত এবং এটি মৃত্যুর সাথে সম্পর্কিত প্রধান দিক হিসাবে বিবেচিত হয়, যদিও সর্বদা একটি নেতিবাচক অর্থের সাথে নয়।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/3781": {
+    "english": "Camel: (2009) Injaz, is the first cloned camel.",
+    "original": "উট: (2009) ইনজাজ, প্রথম ক্লোন করা উট।",
+    "action": "hold",
+    "assessment": "wrong_language",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/1854": {
+    "english": "Traditionally, the Germanic peoples have been seen as possessing a law dominated by the concepts of feuding and blood compensation.",
+    "original": "শা ঙাশিং অসিনা ইভোলুসনরী ওইবা মওংদা মতমগী মতুং ইন্না মায় পাক্লকই হায়বসি মসিনা মাংজৌননা তাকই।",
+    "action": "hold",
+    "assessment": "misaligned: Germanic law paired with a statement about evolutionary success",
+    "evidence": "Follow-up inspection of active OLDI train and validation pairs"
+  },
+  "oldi/1218": {
+    "english": "Robert L. Lineberry, \"Mandating Urban Equality: The Distribution of Municipal Public Services\"; in Hahn & Levine (1980).",
+    "original": "\"রোবর্ত এল. লাইনবেরী, \"মেন্দেতিং অর্বান ইক্বেলিতীঃ দি দিস্ত্রিব্যুসন ওব ম্যুনিসিপাল পব্লিক সর্ভিসেস\"; ইন হান এন্দ লেভিন (1980)।",
+    "action": "formatting_only",
+    "assessment": "Repair mismatched quotation marks",
+    "evidence": "Project owner punctuation review in chat",
+    "replacement": "রোবর্ত এল. লাইনবেরী, \"মেন্দেতিং অর্বান ইক্বেলিতীঃ দি দিস্ত্রিব্যুসন ওব ম্যুনিসিপাল পব্লিক সর্ভিসেস\"; ইন হান এন্দ লেভিন (1980)।"
+  },
+  "oldi/6190": {
+    "english": "In mathematics, the natural numbers are those used for counting (as in \"there are six coins on the table\") and ordering (as in \"this is the third largest city in the country\").",
+    "original": "মেথমেতিক্সতা, নেচরেল নম্বরশিং হায়বসি মশীং থিবদা (খুদম ওইনা \" তেবল অদুদা কোইন তরুক লৈ'') অমসুং মথং-মনাউ খাইদোকপদা (খুদম ওইনা \" মসিনা লৈবাক অসিদা খ্বাইদগী চাওবা সহরশিং মনুংদা অহুম শুবনি\") শীজিন্নরিবশিং অদুনি।",
+    "action": "formatting_only",
+    "assessment": "Repair mismatched quotation marks",
+    "evidence": "Project owner punctuation review in chat",
+    "replacement": "মেথমেতিক্সতা, নেচরেল নম্বরশিং হায়বসি মশীং থিবদা (খুদম ওইনা \"তেবল অদুদা কোইন তরুক লৈ\") অমসুং মথং-মনাউ খাইদোকপদা (খুদম ওইনা \"মসিনা লৈবাক অসিদা খ্বাইদগী চাওবা সহরশিং মনুংদা অহুম শুবনি\") শীজিন্নরিবশিং অদুনি।"
+  },
+  "oldi/4310": {
+    "english": "The numbers to be multiplied are generally called the \"factors\".",
+    "original": "পুরিগদৌরিবা মশীংশিং অদুবু \"ফেক্তরস' হায়না কৌনৈ।",
+    "action": "formatting_only",
+    "assessment": "Repair mismatched quotation marks",
+    "evidence": "Project owner punctuation review in chat",
+    "replacement": "পুরিগদৌরিবা মশীংশিং অদুবু \"ফেক্তরস\" হায়না কৌনৈ।"
+  },
+  "oldi/3535": {
+    "action": "corrected",
+    "english": "It is also possible that Europa could support aerobic macrofauna using oxygen created by cosmic rays impacting its surface ice.",
+    "original": "মসিমসু ওইথোকপা য়াই মদুদি য়ূরোপানা কোস্মিক রেশিংনা উনগী লৈমায়দা শাফু পীদুনা এরোবিক মেক্রোফাউনা হিংহল্লম্বা য়াই।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "মসিমসু ওইথোকপা য়াই মদুদি য়ূরোপানা কোস্মিক রেশিংনা উনগী লৈমায়দা শাফু পীদুনা শেম্লকপা ওক্সিজেন শীজিন্নদুনা এরোবিক মেক্রোফাউনা হিংহল্লম্বা য়াই।"
+  },
+  "oldi/1255": {
+    "action": "corrected",
+    "english": "3 (1982): 319 Global cities form the capstone of the global hierarchy, exerting command and control through their economic and political influence.",
+    "original": "3 (1982): 319 গ্লোবেল সিতীশিংনা মালেমগী হৈরারকীগী চাউখৎলোন অসি মখোয়গী শেন্মিৎলোন অমসুং রাজনিতী শক্তিগী থোংদগী কমান্দ অমসুং কন্ত্রোল তৌদুনা শেম্মি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "গ্লোবেল সিতীশিংনা মালেমগী হৈরারকীগী চাউখৎলোন অসি মখোয়গী শেন্মিৎলোন অমসুং রাজনিতী শক্তিগী থোংদগী কমান্দ অমসুং কন্ত্রোল তৌদুনা শেম্মি।",
+    "english_replacement": "Global cities form the capstone of the global hierarchy, exerting command and control through their economic and political influence."
+  },
+  "oldi/2963": {
+    "action": "corrected",
+    "english": "Genetic processes work in combination with an organism's environment and experiences to influence development and behavior, often referred to as nature versus nurture.",
+    "original": "জেনেতিক্কী থৌওং অসি জিব অমগী অকোইবা চাউখৎপা ঙম্নবগী ইথিল অমসুং লমচৎ শাজৎ, তোইনসু নেচর ভর্সস নেচর হায়রবা খঙনরিবা অসিগা লোয়ননা পুনশিন্দুনা চত্থৈ।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "জেনেতিক্কী থৌওং অসি জিব অমগী অকোইবা চাউখৎপা ঙম্নবগী ইথিল অমসুং লমচৎ শাজৎ, তোইনসু নেচর ভর্সস নর্চর হায়রবা খঙনরিবা অসিগা লোয়ননা পুনশিন্দুনা চত্থৈ।"
+  },
+  "oldi/717": {
+    "action": "corrected",
+    "english": "Glacial deposits found in South Africa date back to 2.2 Ga, at which time, based on paleomagnetic evidence, they must have been located near the equator.",
+    "original": "খা-আফ্রিকাদ ফংব গ্লেসিএল ডিপোজিৎশিং অসি 2.2 জিএ মতমগীনি, অসিগুম্ব মতম অসিদ, পেলিওমেগ্নেটিক্‌ এভিডেন্স তা য়ুম্ফম ওইরগ হায়বদ, মখোয়শিং অসি  ইক্বেটর মনাক্ত লৈরমগনি হায়বসিনি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "খা-আফ্রিকাদ ফংব গ্লেসিএল ডিপোজিৎশিং অসি 2.2 জিএ মতমগীনি, অসিগুম্ব মতম অসিদ, পেলিওমেগ্নেটিক্‌ এভিডেন্স তা য়ুম্ফম ওইরগ হায়বদ, মখোয়শিং অসি ইক্বেটর মনাক্ত লৈরমগনি হায়বসিনি।"
+  },
+  "oldi/45": {
+    "action": "corrected",
+    "english": "Comedy director Leo McCarey, recalling the freewheeling days of making slapstick comedies, said, \"All of us tried to steal each other's gagmen.",
+    "original": "কোমেদী দাইরেক্তর লিও মেক্কেরীনা ফ্রীৱিল শিজিন্নদুনা ইকায়নীংঙাই ওইবা থৌদোক্তা য়ুম্ফম ওইবা কোমেদী নম্লিঙৈগী মতম নীংশিংলদুনা অসুম্না হায়খি, \"ঐখোয় খুদিংনা অমা অমগী গেগমেন লৌনবা হোৎনখি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "কোমেদী দাইরেক্তর লিও মেক্কেরীনা ফ্রীৱিল শিজিন্নদুনা ইকায়নীংঙাই ওইবা থৌদোক্তা য়ুম্ফম ওইবা কোমেদী নম্লিঙৈগী মতম নীংশিংলদুনা অসুম্না হায়খি, \"ঐখোয় খুদিংনা অমা অমগী গেগমেন লৌনবা হোৎনখি।\"",
+    "english_replacement": "Comedy director Leo McCarey, recalling the freewheeling days of making slapstick comedies, said, \"All of us tried to steal each other's gagmen.\""
+  },
+  "oldi/6060": {
+    "action": "hold",
+    "english": "Terms are manipulated through some rules, (the -equivalence, the -reduction, and the -conversion), which are the axioms of the theory and may be interpreted as rules of computation.",
+    "original": "তর্মশিং অসি নিয়ম খরগী মখাদা মথৌ তৌই, (-ইক্বিভলেন্স, -রিদক্সন অমদি -কনভর্জন) মসি থ্যোরিগী এক্সিয়মশিংনি অমদি কম্প্যুতেসনগী নিয়মশিং ওইনা লৌবসু য়াই।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "assessment": "Missing mathematical symbols on both sides"
+  },
+  "oldi/113": {
+    "action": "hold",
+    "english": "In 1925, at the height of his movie career, Lloyd entered into Freemasonry at the Alexander Hamilton Lodge No.",
+    "original": "লোয়দনা ইং 1925, মহাক্কী মুভী কেরিয়রগী খ্বাইদগী ফাওরিঙৈ মতমসিদা অলেকজেন্দর হেমিলতন লোজ নম্বরদা ফ্রীমেসনরীদা চঙখি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "assessment": "Incomplete lodge number"
+  },
+  "oldi/3861": {
+    "action": "corrected",
+    "english": "Other viruses that have been used as vectors include alphaviruses, flaviviruses, measles viruses, rhabdoviruses, Newcastle disease virus, poxviruses, and picornaviruses.",
+    "original": "ভেক্তর ওইনা শিজিন্না অতোপ্পা ভাইরসশিংগী মনুংদা অলফাভাইরস, ফ্লেবিভাইরস, মীজল্স ভাইরস, রেব্দোভাইরস, ন্যুকাসল দিজীজ ভাইরস, পোক্সভাইরস, অমসুং পাইকোর্নাভাইরস হায়রিবশিং অসিসু য়াওরি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "ভেক্তর ওইনা শিজিন্নবা অতোপ্পা ভাইরসশিংগী মনুংদা অলফাভাইরস, ফ্লেবিভাইরস, মীজল্স ভাইরস, রেব্দোভাইরস, ন্যুকাসল দিজীজ ভাইরস, পোক্সভাইরস, অমসুং পাইকোর্নাভাইরস হায়রিবশিং অসিসু য়াওরি।"
+  },
+  "oldi/188": {
+    "action": "hold",
+    "english": "1920), Something to Think About (1920), and The Affairs of Anatol (1921) soon followed.",
+    "original": "1920), মদুগী মতুংদা সমথিং তু থিঙ্ক অবাউত (1920) অমসুং দি এফেয়র্স ওফ এনাতোল (1921) য়াম্না থুনা মখা তারকখি।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "assessment": "Starts mid-sentence with a detached date"
+  },
+  "oldi/3955": {
+    "action": "corrected",
+    "english": "This is much faster, can be used to insert any genes from any organism (even ones from different domains) and prevents other undesirable genes from also being added.",
+    "original": "মসিনা হেন্না থুরে, মসিনা ওর্গানিজম অমা হেক্তদগী (দোমেন মান্নদবা অমদগী ওইরবসু) অদুম জিন অমা হেকতা হাপচিনবদা শিজিন্নবা য়ারে অমসুং অতোপ্পা পামদবা জিনশিং হাপকৎলকদগীসু ঙাকথোকই ।",
+    "evidence": "Project owner exact OLDI pair corrections in chat",
+    "replacement": "মসিনা হেন্না থুরে, মসিনা ওর্গানিজম অমা হেক্তদগী (দোমেন মান্নদবা অমদগী ওইরবসু) অদুম জিন অমা হেকতা হাপচিনবদা শিজিন্নবা য়ারে অমসুং অতোপ্পা পামদবা জিনশিং হাপকৎলকদগীসু ঙাকথোকই।"
+  },
+  "oldi/1936": {
+    "action": "formatting_only",
+    "english": "Belief systems imply a logical model that religions do not display because of their internal contradictions, lack of evidence, and falsehoods. .",
+    "original": "থাজনবগী পথাপ হায়বসি লাইনিং লাইশোলনা মখোয়গী নুংগী ওইবা মান্নদবশিং, প্রমান লৈতবা অমসুং অরানবশিং অদুনা মরম ওইদুনা উৎথোক্তবা লোজিকেল ওইবা মোদেল অমা ওইনা উবা ফংই।",
+    "english_replacement": "Belief systems imply a logical model that religions do not display because of their internal contradictions, lack of evidence, and falsehoods.",
+    "assessment": "Remove the extra trailing period from the English input.",
+    "evidence": "Project owner punctuation correction in chat"
+  }
+}

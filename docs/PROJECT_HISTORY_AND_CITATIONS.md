@@ -2,6 +2,18 @@
 
 This document provides a comprehensive record of all engineering phases, corpus sources, dataset preprocessing, tokenizer development, foundation model pretraining, evaluation diagnostics, and academic citations for the **ManipuriGPT** project.
 
+## Dated research log
+
+### 2026-11-18 — Research objective and evaluation baseline
+
+The project aims to build a reusable Meiteilon foundation model for people writing in Meitei Mayek, Bengali script, and Romanized Manipuri. Translation, conversation, and dictionary tools are intended downstream uses. A possible paper will document which capabilities the trained model demonstrates in each script. The publication venue is open. Any priority claim about earlier models requires a documented related-work review.
+
+The existing SFT v1.1 adapter correctly labeled 0 of 150 held-out script-identification examples (50 per script). Across 26 Romanized translation outputs, none exactly matched the normalized reference. Translation meaning and acceptable spelling variants still need fluent-reader assessment. These measurements belong to the earlier adapter. [Baseline details and evaluation artifact locations](MEITEI_LON_TRAINING.md)
+
+The prepared continued-pretraining data uses corpus v1.1 revision `f8581dfedd5d32347d86eef6f3020ab0f33b9783`. A one-step verification exercised training, saving, and reloading. A completed run and its language quality need separate evidence. [Dataset manifest](../artifacts/training/meitei-lon/manifest.json) · [Training verification](../artifacts/training/meitei-lon/training_verification.json)
+
+For each subsequent experiment, append a dated entry with the question, the change and its rationale, the data and code revisions, the starting checkpoint, actual settings, seed, hardware, and runtime. Link the logs, checkpoint identifier, and evaluation outputs. Record interrupted runs and negative results alongside successful ones. For each result, identify the split, script, task, sample count, metric, and any fluent-reader judgments. Mark missing evidence explicitly so it can be recovered before publication.
+
 ---
 
 ## 1. Project Overview & Vision
